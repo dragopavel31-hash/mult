@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import styles from './TextAnalyzer.module.css';
 
@@ -7,6 +7,7 @@ const TextAnalyzer = ({ onAnalysisComplete }) => {
   const [language, setLanguage] = useState('en');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [samples, setSamples] = useState([]);
 
   const languages = {
     en: 'English',
@@ -14,6 +15,20 @@ const TextAnalyzer = ({ onAnalysisComplete }) => {
     de: 'German',
     ru: 'Russian'
   };
+
+  // Load sample sentences when language changes
+  useEffect(() => {
+    const loadSamples = async () => {
+      try {
+        const response = await axios.get(`/api/samples?lang=${language}`);
+        setSamples(response.data.samples || []);
+      } catch (err) {
+        console.error('Failed to load samples:', err);
+        setSamples([]);
+      }
+    };
+    loadSamples();
+  }, [language]);
 
   const handleAnalyze = async () => {
     if (!text.trim()) {
@@ -44,6 +59,10 @@ const TextAnalyzer = ({ onAnalysisComplete }) => {
     }
   };
 
+  const handleSampleClick = (sample) => {
+    setText(sample);
+  };
+
   return (
     <div className={styles.textAnalyzer}>
       <div className={styles.inputSection}>
@@ -60,6 +79,24 @@ const TextAnalyzer = ({ onAnalysisComplete }) => {
             ))}
           </select>
         </div>
+
+        {samples.length > 0 && (
+          <div className={styles.samplesSection}>
+            <label>Sample sentences ({languages[language]}):</label>
+            <div className={styles.sampleButtons}>
+              {samples.map((sample, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleSampleClick(sample)}
+                  className={styles.sampleButton}
+                  type="button"
+                >
+                  {sample}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className={styles.textInputSection}>
           <label htmlFor="text-input">Enter text to analyze:</label>

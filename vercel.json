@@ -1,12 +1,4 @@
 {
-  "functions": {
-    "api/analyze.js": {
-      "runtime": "nodejs18.x"
-    },
-    "api/languages.js": {
-      "runtime": "nodejs18.x"
-    }
-  },
   "rewrites": [
     {
       "source": "/api/(.*)",

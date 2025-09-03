@@ -1,0 +1,61 @@
+.analysisResults h3 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.analysisResults h4 {
+  color: #34495e;
+  margin: 1.5rem 0 1rem 0;
+  text-align: left;
+}
+
+.textDisplay {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  text-align: left;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.wordTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.wordTag {
+  transition: transform 0.2s;
+}
+
+.wordTag:hover {
+  transform: scale(1.05);
+}
+
+.legend {
+  margin-top: 2rem;
+}
+
+.legendItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.legendColor {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
